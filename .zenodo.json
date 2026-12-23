@@ -1,0 +1,12 @@
+{
+  "title": "RCVDA Domestic Abuse Cost — Cleveland estimate (WordPress dashboard plugin)",
+  "description": "A WordPress plugin that renders RCVDA's point-in-time estimate of the annual economic and social cost of domestic abuse in Cleveland (the four-authority Cleveland Police footprint) via the [rcvda_da_cost] shortcode. A static, server-rendered dashboard carrying a versioned data payload: headline range, KPI tiles, Home Office cost-component breakdown, a viewer switch between two ONS recorded-crime measures, method, caveats and a sources registry. The estimate uprates the Home Office per-victim unit cost (HORR107) to current prices on the HM Treasury GDP deflator and scales it to Cleveland by population share and local recorded domestic-abuse rate. Published by Redcar & Cleveland Voluntary Development Agency (RCVDA).",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "mit",
+  "creators": [
+    { "name": "Neal, Peter", "orcid": "0009-0005-8101-5785", "affiliation": "Redcar & Cleveland Voluntary Development Agency (RCVDA)" }
+  ],
+  "keywords": ["domestic abuse", "cost of domestic abuse", "Cleveland", "Teesside", "WordPress", "dashboard", "data visualisation", "violence against women and girls"],
+  "communities": [ { "identifier": "rcvda" } ]
+}

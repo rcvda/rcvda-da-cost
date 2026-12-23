@@ -1,0 +1,144 @@
+/* RCVDA Domestic Abuse Cost — static, point-in-time estimate dashboard.
+   Chrome (text, panels, borders, links, backgrounds, dark mode) is inherited
+   from the active rcvda-base skin: each rule consumes the theme's
+   --wp--preset--color--* tokens directly, with the DESIGN.md hex as a fallback
+   for use outside the theme. The plugin owns only two things: the one --card
+   MAPPING token (theme base in light, surface in dark, so panels read as white
+   cards in light and dark panels in dark), and the four AF categorical colours
+   for the cost components (DESIGN.md Analysis Function palette, light + dark
+   variants). No JavaScript: the source switch is a pure-CSS radio toggle. */
+
+.rcvda-da-cost{
+  --dc-harm:#12436D; --dc-output:#28A197; --dc-health:#801650; --dc-just:#F46A25;
+  --dc-brandblue:#0e1f40; --dc-yellow:#f29f05;
+  --card:var(--wp--preset--color--base,#FFFFFF);
+  color:var(--wp--preset--color--contrast,#0E1F40);
+  font-variant-numeric:normal;
+}
+html[data-theme="dark"] .rcvda-da-cost{
+  --dc-harm:#6BA8D9; --dc-output:#39C2B0; --dc-health:#CC5E8F; --dc-just:#F5894F;
+  --card:var(--wp--preset--color--surface,#16284A);
+}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme]) .rcvda-da-cost{
+    --dc-harm:#6BA8D9; --dc-output:#39C2B0; --dc-health:#CC5E8F; --dc-just:#F5894F;
+    --card:var(--wp--preset--color--surface,#16284A);
+  }
+}
+
+.rcvda-da-cost *{box-sizing:border-box}
+.rcvda-da-cost .dc-wrap{max-width:1040px;margin:0 auto;}
+.rcvda-da-cost h2,.rcvda-da-cost h3{font-family:inherit;margin:0;text-wrap:balance;color:var(--wp--preset--color--contrast,#0E1F40);}
+.rcvda-da-cost .tnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";}
+.rcvda-da-cost .dc-ic{flex:none;vertical-align:-2px;}
+
+/* header */
+.rcvda-da-cost .dc-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px;}
+.rcvda-da-cost .dc-mark{display:flex;align-items:center;gap:10px;}
+.rcvda-da-cost .dc-logo{width:34px;height:34px;border-radius:7px;background:var(--dc-brandblue);display:grid;place-items:center;color:#fff;font-weight:800;letter-spacing:.5px;font-size:14px;}
+.rcvda-da-cost .dc-org{display:flex;flex-direction:column;line-height:1.15;}
+.rcvda-da-cost .dc-org b{font-size:15px;color:var(--wp--preset--color--contrast,#0E1F40);}
+.rcvda-da-cost .dc-sub{font-size:12.5px;color:var(--wp--preset--color--brand-light,#033E8C);}
+.rcvda-da-cost .dc-flag{font-size:12px;color:var(--wp--preset--color--muted,#51607A);border:1px dashed var(--wp--preset--color--divider,#D4DEEA);border-radius:8px;padding:.35em .7em;}
+
+.rcvda-da-cost .dc-h1{font-size:clamp(1.6rem,3.6vw,1.9rem);line-height:1.15;margin:16px 0 4px;font-weight:800;letter-spacing:-.2px;}
+.rcvda-da-cost .dc-lede{font-size:1.12rem;font-weight:400;color:var(--wp--preset--color--muted,#51607A);margin:0 0 4px;max-width:70ch;}
+.rcvda-da-cost .dc-geo{font-size:.82rem;color:var(--wp--preset--color--muted,#51607A);margin:6px 0 20px;}
+
+/* headline band — fixed brand dark blue in BOTH modes (a brand band, never bound
+   to a token that flips); white text; yellow accent for the emphasised clause. */
+.rcvda-da-cost .dc-headline{background:var(--dc-brandblue);color:#fff;border-radius:16px;padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-bottom:8px;}
+html[data-theme="dark"] .rcvda-da-cost .dc-headline{border:1px solid var(--wp--preset--color--divider,#24344d);}
+.rcvda-da-cost .dc-big{font-size:clamp(2.2rem,6vw,2.9rem);font-weight:800;line-height:1;letter-spacing:-1px;}
+.rcvda-da-cost .dc-big small{font-size:1.25rem;font-weight:300;opacity:.85;letter-spacing:0;}
+.rcvda-da-cost .dc-cap{max-width:38ch;font-size:.9rem;opacity:.94;line-height:1.5;}
+.rcvda-da-cost .dc-cap b{color:var(--dc-yellow);font-weight:700;}
+
+/* grids */
+.rcvda-da-cost .dc-grid{display:grid;gap:14px;margin-top:14px;}
+.rcvda-da-cost .dc-tiles{grid-template-columns:repeat(4,1fr);}
+.rcvda-da-cost .dc-two{grid-template-columns:1.35fr 1fr;align-items:start;}
+@media(max-width:820px){.rcvda-da-cost .dc-tiles{grid-template-columns:repeat(2,1fr);}.rcvda-da-cost .dc-two{grid-template-columns:1fr;}}
+@media(max-width:460px){.rcvda-da-cost .dc-tiles{grid-template-columns:1fr 1fr;}}
+
+.rcvda-da-cost .dc-card{background:var(--card,#FFFFFF);border:1px solid var(--wp--preset--color--divider,#D4DEEA);border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(14,31,64,.05);}
+.rcvda-da-cost .dc-ch{display:flex;align-items:center;gap:8px;font-size:1rem;font-weight:800;margin:0 0 12px;color:var(--wp--preset--color--contrast,#0E1F40);}
+.rcvda-da-cost .dc-ch .dc-ic{color:var(--wp--preset--color--brand-light,#033E8C);}
+
+/* KPI tiles */
+.rcvda-da-cost .dc-tile .dc-tk{font-size:.75rem;color:var(--wp--preset--color--brand-light,#033E8C);font-weight:700;}
+.rcvda-da-cost .dc-tile .dc-tv{font-size:1.6rem;font-weight:800;margin:4px 0 2px;letter-spacing:-.4px;}
+.rcvda-da-cost .dc-tile .dc-tn{font-size:.78rem;color:var(--wp--preset--color--muted,#51607A);}
+
+/* component bar */
+.rcvda-da-cost .dc-bar{display:flex;height:40px;border-radius:9px;overflow:hidden;border:1px solid var(--wp--preset--color--divider,#D4DEEA);}
+.rcvda-da-cost .dc-bar span{display:block;height:100%;box-shadow:inset 1px 0 0 var(--card,#fff);}
+.rcvda-da-cost .dc-bar span:first-child{box-shadow:none;}
+.rcvda-da-cost .dc-legend{display:grid;gap:7px;margin-top:12px;}
+.rcvda-da-cost .dc-legend .dc-row{display:flex;align-items:center;gap:9px;font-size:.84rem;}
+.rcvda-da-cost .dc-legend .dc-sw{width:13px;height:13px;border-radius:3px;flex:0 0 auto;}
+.rcvda-da-cost .dc-legend .dc-lab{flex:1;color:var(--wp--preset--color--contrast,#0E1F40);}
+.rcvda-da-cost .dc-legend .dc-val{font-weight:700;color:var(--wp--preset--color--contrast,#0E1F40);}
+.rcvda-da-cost .dc-legend .dc-amt{color:var(--wp--preset--color--muted,#51607A);font-size:.78rem;}
+.rcvda-da-cost .dc-note{font-size:.8rem;color:var(--wp--preset--color--muted,#51607A);margin-top:12px;line-height:1.5;}
+.rcvda-da-cost .dc-note .dc-of{white-space:nowrap;}
+
+/* evidence card + pure-CSS source switch */
+.rcvda-da-cost .dc-ev{position:relative;}
+.rcvda-da-cost .dc-radio{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;}
+.rcvda-da-cost .dc-switch{display:inline-flex;gap:6px;background:var(--wp--preset--color--base,#EEF3F8);border:1px solid var(--wp--preset--color--divider,#D4DEEA);border-radius:11px;padding:4px;margin-bottom:14px;}
+.rcvda-da-cost .dc-tab{font-size:.8rem;font-weight:700;line-height:1;padding:.55em .9em;border-radius:8px;cursor:pointer;color:var(--wp--preset--color--muted,#51607A);user-select:none;}
+.rcvda-da-cost .dc-tab:hover{color:var(--wp--preset--color--contrast,#0E1F40);}
+.rcvda-da-cost .dc-radio-a:checked ~ .dc-switch .dc-tab-a,
+.rcvda-da-cost .dc-radio-b:checked ~ .dc-switch .dc-tab-b{background:var(--wp--preset--color--brand-light,#033E8C);color:#fff;}
+.rcvda-da-cost .dc-radio-a:focus-visible ~ .dc-switch .dc-tab-a,
+.rcvda-da-cost .dc-radio-b:focus-visible ~ .dc-switch .dc-tab-b{outline:3px solid var(--wp--preset--color--brand-light,#033E8C);outline-offset:2px;}
+.rcvda-da-cost .dc-panel{display:none;}
+.rcvda-da-cost .dc-radio-a:checked ~ .dc-panels .dc-panel-a{display:block;}
+.rcvda-da-cost .dc-radio-b:checked ~ .dc-panels .dc-panel-b{display:block;}
+.rcvda-da-cost .dc-edsub{font-size:.74rem;color:var(--wp--preset--color--muted,#51607A);margin:0 0 6px;font-weight:700;}
+
+.rcvda-da-cost ul.dc-ctx{list-style:none;margin:0;padding:0;}
+.rcvda-da-cost ul.dc-ctx li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--wp--preset--color--divider,#D4DEEA);font-size:.86rem;line-height:1.4;}
+.rcvda-da-cost ul.dc-ctx li:last-child{border-bottom:0;}
+.rcvda-da-cost ul.dc-ctx .dc-m{font-weight:800;color:var(--wp--preset--color--contrast,#0E1F40);white-space:nowrap;}
+.rcvda-da-cost ul.dc-ctx .dc-m.dc-rate{background:var(--wp--preset--color--surface,#eef3f9);border-radius:6px;padding:.05em .45em;}
+.rcvda-da-cost ul.dc-ctx .dc-t{color:var(--wp--preset--color--contrast,#0E1F40);}
+.rcvda-da-cost .dc-switch-note{display:flex;gap:8px;align-items:flex-start;font-size:.78rem;color:var(--wp--preset--color--muted,#51607A);margin:14px 0 0;line-height:1.5;}
+.rcvda-da-cost .dc-switch-note .dc-ic{color:var(--wp--preset--color--brand-light,#033E8C);margin-top:2px;}
+
+/* method */
+.rcvda-da-cost .dc-method-card{margin-top:14px;}
+.rcvda-da-cost .dc-method{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.86rem;}
+.rcvda-da-cost .dc-step{background:var(--wp--preset--color--surface,#eef3f9);border:1px solid var(--wp--preset--color--divider,#D4DEEA);border-radius:10px;padding:9px 12px;line-height:1.25;color:var(--wp--preset--color--muted,#51607A);}
+.rcvda-da-cost .dc-step b{display:block;font-size:1.15rem;color:var(--wp--preset--color--contrast,#0E1F40);}
+.rcvda-da-cost .dc-op{font-weight:800;color:var(--wp--preset--color--brand-light,#033E8C);font-size:1rem;}
+
+/* caveats */
+.rcvda-da-cost .dc-caveats{border-left:4px solid var(--dc-yellow);background:var(--wp--preset--color--surface,#eef3f9);border-radius:0 12px 12px 0;padding:14px 18px;margin-top:16px;}
+.rcvda-da-cost .dc-caveats h3{display:flex;align-items:center;gap:8px;font-size:.95rem;margin:0 0 8px;font-weight:800;}
+.rcvda-da-cost .dc-caveats h3 .dc-ic{color:var(--dc-yellow);}
+.rcvda-da-cost .dc-caveats ul{margin:0;padding-left:18px;}
+.rcvda-da-cost .dc-caveats li{font-size:.83rem;margin:6px 0;color:var(--wp--preset--color--contrast,#0E1F40);line-height:1.5;}
+
+/* revisions disclosure */
+.rcvda-da-cost .dc-revisions{margin-top:16px;border:1px solid var(--wp--preset--color--divider,#D4DEEA);border-radius:12px;background:var(--card,#fff);}
+.rcvda-da-cost .dc-revisions summary{cursor:pointer;padding:12px 16px;font-size:.82rem;font-weight:700;color:var(--wp--preset--color--brand-light,#033E8C);display:flex;align-items:center;gap:8px;list-style:none;}
+.rcvda-da-cost .dc-revisions summary::-webkit-details-marker{display:none;}
+.rcvda-da-cost .dc-revisions summary:focus-visible{outline:3px solid var(--wp--preset--color--brand-light,#033E8C);outline-offset:2px;border-radius:12px;}
+.rcvda-da-cost .dc-rev-body{padding:0 16px 14px;font-size:.82rem;color:var(--wp--preset--color--muted,#51607A);line-height:1.55;}
+.rcvda-da-cost .dc-rev-body b{color:var(--wp--preset--color--contrast,#0E1F40);}
+.rcvda-da-cost .dc-rev-lab{margin:8px 0 2px;font-weight:700;}
+.rcvda-da-cost .dc-rev-body ul{margin:0;padding-left:18px;}
+.rcvda-da-cost .dc-rev-body li{margin:3px 0;}
+.rcvda-da-cost .dc-rev-foot{margin-top:10px;font-style:italic;}
+
+/* foot */
+.rcvda-da-cost .dc-foot{margin-top:22px;font-size:.8rem;color:var(--wp--preset--color--muted,#51607A);border-top:1px solid var(--wp--preset--color--divider,#D4DEEA);padding-top:14px;}
+.rcvda-da-cost .dc-src-h{color:var(--wp--preset--color--contrast,#0E1F40);}
+.rcvda-da-cost ul.dc-src{margin:6px 0 0;padding-left:18px;}
+.rcvda-da-cost ul.dc-src li{margin:4px 0;line-height:1.45;}
+.rcvda-da-cost ul.dc-src a{color:var(--wp--preset--color--brand-light,#033E8C);}
+.rcvda-da-cost .dc-unlinked{color:var(--wp--preset--color--muted,#51607A);font-style:italic;}
+.rcvda-da-cost .dc-legal{margin-top:16px;font-size:.62rem;color:var(--wp--preset--color--muted,#51607A);text-transform:uppercase;letter-spacing:.3px;text-align:center;line-height:1.7;}
+.rcvda-da-cost .dc-err{color:var(--wp--preset--color--muted,#51607A);font-style:italic;}

@@ -1,0 +1,110 @@
+{
+  "schema": "rcvda-da-cost/estimate@1",
+  "area": "Cleveland",
+  "area_definition": "Cleveland = Middlesbrough, Redcar & Cleveland, Stockton-on-Tees and Hartlepool (the four-authority Cleveland Police footprint). Not the same as South Tees.",
+  "current_version": "1.0",
+  "source_registry": {
+    "HORR107": {
+      "label": "Home Office (2019), The economic and social costs of domestic abuse (Research Report 107)",
+      "url": "https://www.gov.uk/government/publications/the-economic-and-social-costs-of-domestic-abuse"
+    },
+    "ONS-DA-appendix": {
+      "label": "ONS, Domestic abuse prevalence and victim characteristics, England & Wales (appendix tables)",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/datasets/domesticabuseprevalenceandvictimcharacteristicsappendixtables"
+    },
+    "ONS-DA-datatool": {
+      "label": "ONS, Domestic abuse in England and Wales: data tool",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/datasets/domesticabuseinenglandandwalesdatatool"
+    },
+    "HMT-deflator": {
+      "label": "HM Treasury, GDP deflators at market prices (June 2026 update)",
+      "url": "https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp"
+    },
+    "ONS-population": {
+      "label": "ONS, Mid-year population estimates (via Nomis)",
+      "url": "https://www.nomisweb.co.uk/datasets/pestsyoala"
+    }
+  },
+  "versions": [
+    {
+      "version": "1.0",
+      "date": "2026-12-23",
+      "status": "Draft for review",
+      "price_basis": "2026-27",
+      "headline": {
+        "low": "£0.8bn",
+        "high": "£1.3bn",
+        "unit": "a year, 2026-27 prices",
+        "caption": "The estimated annual cost of domestic abuse in Cleveland. The lower figure assumes Cleveland sits at the national rate; the upper reflects that Cleveland has the highest recorded domestic-abuse rate of any police force area in England & Wales."
+      },
+      "kpis": [
+        { "k": "Estimated victims", "v": "~17,200", "n": "adults aged 16\u201359 a year" },
+        { "k": "Cost per victim", "v": "\u00a347,200", "n": "Home Office, 2026-27 prices" },
+        { "k": "Lower estimate", "v": "\u00a30.81bn", "n": "Cleveland at the national rate" },
+        { "k": "Burden-adjusted", "v": "\u00a31.30bn", "n": "\u00d71.61 local DA-rate uplift" }
+      ],
+      "components_of": "\u00a30.81bn lower estimate",
+      "components": [
+        { "label": "Physical & emotional harm to victims", "pct": 71, "amount": "\u2248 \u00a30.58bn", "colour": "harm" },
+        { "label": "Lost output (time off work, reduced productivity)", "pct": 21, "amount": "\u2248 \u00a30.17bn", "colour": "output" },
+        { "label": "Police, justice & support services", "pct": 4.5, "amount": "\u2248 \u00a337m", "colour": "just" },
+        { "label": "Health services", "pct": 3.5, "amount": "\u2248 \u00a328m", "colour": "health" }
+      ],
+      "components_note": "Cost structure follows the Home Office national estimate, applied to the lower figure for Cleveland. Most of the cost is the valuation of harm to victims \u2014 not spending that lands on local services.",
+      "method": {
+        "steps": [
+          { "label": "Estimated victims", "value": "~17,200" },
+          { "op": "\u00d7" },
+          { "label": "Cost per victim", "value": "\u00a347,200" },
+          { "op": "=" },
+          { "label": "Lower estimate", "value": "\u00a30.81bn" },
+          { "op": "then \u00d71.61" },
+          { "label": "Burden-adjusted", "value": "\u00a31.30bn" }
+        ],
+        "note": "Victims = Cleveland's population share of the national number of domestic-abuse victims aged 16\u201359 (Crime Survey for England & Wales, year ending March 2024). Cost per victim = the Home Office figure of \u00a334,015 (2016/17), uprated to 2026-27 prices on the HM Treasury GDP deflator (\u00d71.387). The \u00d71.61 uplift applies Cleveland's own recorded DA-crime rate per head of population relative to the national rate \u2014 the one genuinely local input."
+      },
+      "evidence": {
+        "title": "Why Cleveland is above the national rate",
+        "default_edition": "a",
+        "editions": {
+          "a": {
+            "tab": "Per 1,000 people",
+            "sub": "ONS Domestic Abuse Data Tool \u00b7 year ending March 2025",
+            "rows": [
+              { "m": "Highest", "t": "recorded domestic-abuse rate of any police force area in England & Wales" },
+              { "m": "21.2", "rate": true, "t": "DA-related crimes per 1,000 people in Cleveland (12,750 crimes across ~600,400 people) \u2014 against <b>13.2</b> for England & Wales (816,493 across ~61.8m): a ratio of \u00d71.61" },
+              { "m": "33.9", "rate": true, "t": "DA-related incidents and crimes per 1,000 people (20,355 in Cleveland), the wider measure" },
+              { "m": "17.8%", "rate": true, "t": "of all recorded crime in Cleveland is domestic-abuse-related (12,750 of 71,686 offences) \u2014 against <b>15.4%</b> nationally (816,493 of 5,307,044)" }
+            ]
+          },
+          "b": {
+            "tab": "Share of all crime",
+            "sub": "ONS prevalence & victim characteristics appendix \u00b7 year ending March 2026 (latest)",
+            "rows": [
+              { "m": "17.7%", "rate": true, "t": "of all recorded crime in Cleveland is domestic-abuse-related (13,088 of 74,069 offences) \u2014 against <b>15.8%</b> nationally (824,854 of 5,233,500)" },
+              { "m": "13,088", "t": "DA-related crimes recorded in Cleveland in the latest year (year ending March 2025: 12,774; year ending March 2024: 13,943)" },
+              { "m": "\u00d71.12", "t": "Cleveland's DA share of crime relative to the national share \u2014 lower than the per-head ratio because Cleveland has a high overall crime rate, so DA is a smaller share of a larger total" }
+            ]
+          }
+        },
+        "switch_note": "Two ONS measures of the same thing. <b>Per 1,000 people</b> scales domestic abuse to population \u2014 the right basis for the cost uplift above (Cleveland \u00d71.61). <b>Share of all crime</b> is the latest published year but measures DA against total offences, not population, so it reads lower; it is shown for transparency and does not drive the \u00a3 figure."
+      },
+      "caveats": [
+        { "b": "A modelled estimate, not a local measurement.", "t": "The survey that underpins it measures domestic abuse nationally, not at local level, so this is Cleveland's share of the national cost, scaled up by the local recorded-crime rate \u2014 not a count of Cleveland's actual cases." },
+        { "b": "This is total economic and social cost.", "t": "About 71% of it is the valuation of harm to victims themselves; the share that falls on public services is roughly a fifth of the total." },
+        { "b": "It excludes the costs to children.", "t": "The Home Office figure does not yet include the costs of domestic abuse to children and the wider family, so it understates the true total on its own terms." },
+        { "b": "A single point in time.", "t": "This is a snapshot at current prices, not a trend \u2014 the figure cannot be read as a change over time. It is reissued as a new version when the inputs refresh." }
+      ],
+      "inputs": [
+        "Home Office unit cost \u00a334,015 per victim (2016/17), HORR107",
+        "HM Treasury GDP deflator, June 2026 update (2016-17 \u2192 2026-27, \u00d71.387)",
+        "National DA victims aged 16\u201359, CSEW year ending March 2024",
+        "Cleveland recorded DA crimes & rate, ONS DA Data Tool year ending March 2025",
+        "Cleveland recorded DA crimes & share, ONS appendix Table 12 year ending March 2026",
+        "Cleveland population, ONS mid-2024 estimates (Nomis)"
+      ],
+      "changed": "First published estimate.",
+      "sources": ["HORR107", "ONS-DA-appendix", "ONS-DA-datatool", "HMT-deflator", "ONS-population"]
+    }
+  ]
+}
