@@ -97,9 +97,9 @@ html[data-theme="dark"] .rcvda-da-cost .dc-headline{border:1px solid var(--wp--p
 .rcvda-da-cost .dc-edsub{font-size:.74rem;color:var(--wp--preset--color--muted,#51607A);margin:0 0 6px;font-weight:700;}
 
 .rcvda-da-cost ul.dc-ctx{list-style:none;margin:0;padding:0;}
-.rcvda-da-cost ul.dc-ctx li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--wp--preset--color--divider,#D4DEEA);font-size:.86rem;line-height:1.4;}
+.rcvda-da-cost ul.dc-ctx li{display:grid;grid-template-columns:5.5em 1fr;gap:14px;padding:7px 0;border-bottom:1px solid var(--wp--preset--color--divider,#D4DEEA);font-size:.86rem;line-height:1.4;align-items:start;}
 .rcvda-da-cost ul.dc-ctx li:last-child{border-bottom:0;}
-.rcvda-da-cost ul.dc-ctx .dc-m{font-weight:800;color:var(--wp--preset--color--contrast,#0E1F40);white-space:nowrap;}
+.rcvda-da-cost ul.dc-ctx .dc-m{font-weight:800;color:var(--wp--preset--color--contrast,#0E1F40);white-space:nowrap;justify-self:start;}
 .rcvda-da-cost ul.dc-ctx .dc-m.dc-rate{background:var(--wp--preset--color--surface,#eef3f9);border-radius:6px;padding:.05em .45em;}
 .rcvda-da-cost ul.dc-ctx .dc-t{color:var(--wp--preset--color--contrast,#0E1F40);}
 .rcvda-da-cost .dc-switch-note{display:flex;gap:8px;align-items:flex-start;font-size:.78rem;color:var(--wp--preset--color--muted,#51607A);margin:14px 0 0;line-height:1.5;}
@@ -108,7 +108,7 @@ html[data-theme="dark"] .rcvda-da-cost .dc-headline{border:1px solid var(--wp--p
 /* method */
 .rcvda-da-cost .dc-method-card{margin-top:14px;}
 .rcvda-da-cost .dc-method{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.86rem;}
-.rcvda-da-cost .dc-step{background:var(--wp--preset--color--surface,#eef3f9);border:1px solid var(--wp--preset--color--divider,#D4DEEA);border-radius:10px;padding:9px 12px;line-height:1.25;color:var(--wp--preset--color--muted,#51607A);}
+.rcvda-da-cost .dc-step{background:var(--wp--preset--color--surface,#eef3f9);border:1px solid var(--wp--preset--color--divider,#D4DEEA);border-radius:10px;padding:9px 14px;line-height:1.25;color:var(--wp--preset--color--muted,#51607A);text-align:center;}
 .rcvda-da-cost .dc-step b{display:block;font-size:1.15rem;color:var(--wp--preset--color--contrast,#0E1F40);}
 .rcvda-da-cost .dc-op{font-weight:800;color:var(--wp--preset--color--brand-light,#033E8C);font-size:1rem;}
 

@@ -2,6 +2,11 @@
 
 All notable changes to this plugin, most recent first. Format: `## YYYY-MM-DD — vX.Y.Z — description`.
 
+## 2026-12-24 — v0.1.6 — Align the evidence-panel rows
+
+- "Why Cleveland is above the national rate": the metric column is now a fixed-width left column, so every figure is left-justified and every sentence begins at the same point (was a flex row where the text started wherever each metric ended).
+- "How the estimate is built": the label and figure in each method pill are now centred.
+
 ## 2026-12-24 — v0.1.5 — Survivors language, tile order, headline restyle
 
 - "Victims" → "survivors" throughout the dashboard's own voice (tiles, components, caveats, method); "victim" kept only where the Home Office / ONS figures are named, as that is their term.
