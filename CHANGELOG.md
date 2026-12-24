@@ -2,6 +2,19 @@
 
 All notable changes to this plugin, most recent first. Format: `## YYYY-MM-DD — vX.Y.Z — description`.
 
+## 2026-12-24 — v0.1.5 — Survivors language, tile order, headline restyle
+
+- "Victims" → "survivors" throughout the dashboard's own voice (tiles, components, caveats, method); "victim" kept only where the Home Office / ONS figures are named, as that is their term.
+- KPI tiles reordered: estimated survivors first, cost per resident last.
+- Restyled the headline band so the figure and its explanation read as one unit — the £1.3bn and the explanatory sentence sit on one vertically-centred row, with the per-resident takeaway on its own full-width line below a divider (previously the number and explanation drifted to opposite corners).
+- Cost-component bar: AF (Analysis Function) categorical palette now applied strictly in sequence — dark blue, turquoise, dark pink, orange (previously pink and orange were transposed on the 3rd/4th components).
+
+## 2026-12-24 — v0.1.4 — Lead with the actual figure and cost per resident
+
+- Reframed the headline from a £0.8bn–£1.3bn "range" (which read as measurement uncertainty but was actually two different scenarios) to the single estimate at Cleveland's recorded rate — £1.3bn — with the **cost per resident (≈£2,170)** led alongside it.
+- The £0.81bn / £1,350-per-resident figure is now shown as a labelled "at the national rate" comparison, not a lower bound.
+- KPI tiles reworked: cost per resident, estimated victims (~27,700 at Cleveland's rate), cost per victim, and the national-rate comparison. Cost-component amounts restated against the £1.30bn total. Method strip and the lead caveat reworded to match (victims scaled by the recorded-crime rate; per-victim cost held at the national average).
+
 ## 2026-12-24 — v0.1.3 — Stack the two mid panels full width
 
 - "Where the cost falls" and "Why Cleveland is above the national rate" now each occupy a full-width row of their own (were a side-by-side two-column pair).
