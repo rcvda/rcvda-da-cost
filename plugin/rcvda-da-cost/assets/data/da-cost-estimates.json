@@ -23,6 +23,14 @@
     "ONS-population": {
       "label": "ONS, Mid-year population estimates (via Nomis)",
       "url": "https://www.nomisweb.co.uk/datasets/pestsyoala"
+    },
+    "ONS-GVA": {
+      "label": "ONS, Regional GDP: local authorities (balanced GVA at current basic prices, 2024)",
+      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/datasets/regionalgrossdomesticproductlocalauthorities"
+    },
+    "Cleveland-PCC": {
+      "label": "Office of the Police and Crime Commissioner for Cleveland, Annual police budget 2026-27",
+      "url": "https://www.cleveland.pcc.police.uk/commissioner/finances/annual-police-budget/"
     }
   },
   "versions": [
@@ -44,6 +52,24 @@
         { "k": "At the national rate", "v": "\u00a30.81bn", "n": "\u2248 \u00a31,350 per resident" },
         { "k": "Cost per resident", "v": "\u2248 \u00a32,170", "n": "for every resident, a year" }
       ],
+      "context": {
+        "title": "Putting \u00a31.3bn in context",
+        "items": [
+          {
+            "big": "\u2248 9%",
+            "lead": "of Cleveland's entire annual economic output",
+            "detail": "Cleveland's economy produced \u00a314.0bn of value in 2024 \u2014 the cost of domestic abuse is equivalent to about one pound in every eleven of that.",
+            "source": "ONS-GVA"
+          },
+          {
+            "big": "\u2248 6.7\u00d7",
+            "lead": "the entire annual Cleveland Police budget",
+            "detail": "Cleveland Police plans to spend \u00a3196m in 2026-27 \u2014 the annual cost of domestic abuse is roughly six to seven times that. Even the national-rate floor (\u00a30.81bn) is about four times it.",
+            "source": "Cleveland-PCC"
+          }
+        ],
+        "note": "A sense of scale, not like-for-like cash: most of the \u00a31.3bn is the valuation of harm to survivors, not money spent. The part modelled as police, justice and support spending is about \u00a359m."
+      },
       "components_of": "\u00a31.30bn annual cost",
       "components": [
         { "label": "Physical & emotional harm to survivors", "pct": 71, "amount": "\u2248 \u00a30.93bn", "colour": "harm" },
@@ -103,7 +129,7 @@
         "Cleveland population, ONS mid-2024 estimates (Nomis)"
       ],
       "changed": "First published estimate.",
-      "sources": ["HORR107", "ONS-DA-appendix", "ONS-DA-datatool", "HMT-deflator", "ONS-population"]
+      "sources": ["HORR107", "ONS-DA-appendix", "ONS-DA-datatool", "HMT-deflator", "ONS-population", "ONS-GVA", "Cleveland-PCC"]
     }
   ]
 }

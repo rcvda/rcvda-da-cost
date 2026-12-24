@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       RCVDA Domestic Abuse Cost
  * Description:       Static dashboard estimating the annual economic and social cost of domestic abuse in Cleveland, via the [rcvda_da_cost] shortcode. A single point-in-time modelled estimate (not a living time series), server-rendered from a bundled, versioned data payload, with a viewer switch between two ONS recorded-crime measures. Headline range plus KPI tiles, cost-component breakdown, evidence panel, method strip, caveats and a sources registry. Figures are reissued as new estimate versions when the inputs refresh; the payload is the citable artefact (see .zenodo.json).
- * Version:           0.1.6
+ * Version:           0.1.8
  * Author:            RCVDA
  * License:           MIT
  * Text Domain:       rcvda-da-cost
@@ -13,7 +13,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'RCVDA_DA_COST_VER', '0.1.6' );
+define( 'RCVDA_DA_COST_VER', '0.1.8' );
 define( 'RCVDA_DA_COST_URL', plugin_dir_url( __FILE__ ) );
 define( 'RCVDA_DA_COST_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -75,6 +75,7 @@ function rcvda_da_cost_icon( $name, $size = 16, $label = '' ) {
 		'alert'    => '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
 		'history'  => '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
 		'external' => '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/>',
+		'scale'    => '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
 	);
 	$d = isset( $paths[ $name ] ) ? $paths[ $name ] : '';
 	$a11y = $label ? ' role="img" aria-label="' . esc_attr( $label ) . '"' : ' aria-hidden="true" focusable="false"';
@@ -170,6 +171,22 @@ function rcvda_da_cost_shortcode( $atts ) {
 	      <div class="dc-card dc-tile"><div class="dc-tk"><?php echo $h( $t['k'] ); ?></div><div class="dc-tv tnum"><?php echo $h( $t['v'] ); ?></div><div class="dc-tn"><?php echo $h( $t['n'] ); ?></div></div>
 	      <?php endforeach; ?>
 	    </div>
+
+	    <?php if ( ! empty( $v['context'] ) ) : $cx = $v['context']; ?>
+	    <div class="dc-card dc-context">
+	      <p class="dc-ch"><?php echo rcvda_da_cost_icon( 'scale', 18 ); ?> <?php echo $h( $cx['title'] ); ?></p>
+	      <div class="dc-cx-grid">
+	        <?php foreach ( $cx['items'] as $it ) : ?>
+	        <div class="dc-cx-item">
+	          <div class="dc-cx-big tnum"><?php echo $h( $it['big'] ); ?></div>
+	          <div class="dc-cx-lead"><?php echo $h( $it['lead'] ); ?></div>
+	          <div class="dc-cx-detail"><?php echo $h( $it['detail'] ); ?></div>
+	        </div>
+	        <?php endforeach; ?>
+	      </div>
+	      <?php if ( ! empty( $cx['note'] ) ) : ?><p class="dc-note"><?php echo rcvda_da_cost_icon( 'info', 15 ); ?> <span><?php echo $h( $cx['note'] ); ?></span></p><?php endif; ?>
+	    </div>
+	    <?php endif; ?>
 
 	    <div class="dc-grid dc-two">
 	      <div class="dc-card">

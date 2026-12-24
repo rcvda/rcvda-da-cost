@@ -2,6 +2,18 @@
 
 All notable changes to this plugin, most recent first. Format: `## YYYY-MM-DD — vX.Y.Z — description`.
 
+## 2026-12-24 — v0.1.8 — Light-mode contrast and tighter evidence rows
+
+- Method pills ("Estimated survivors" etc.): the label now uses the brand blue instead of muted grey, which was low-contrast on the tinted pill in light mode.
+- "How to read this figure": the heading glyph now uses the ink colour instead of yellow, which was unreadable on the light panel in light mode.
+- "Why Cleveland is above the national rate": narrowed the metric column and gap so the figure sits closer to its sentence (still aligned across rows).
+
+## 2026-12-24 — v0.1.7 — Add "Putting £1.3bn in context" panel
+
+- New context panel under the KPI tiles, setting the cost against two anchors: **≈ 9% of Cleveland's annual economic output** (ONS GVA, £14.0bn, 2024) and **≈ 6.7× the entire annual Cleveland Police budget** (£196m, 2026-27), each with a short explanation and both added to the sources registry.
+- Carries the same honesty note as the caveats — a sense of scale, not like-for-like cash (most of the £1.3bn is harm valuation; the modelled police/justice/support spend is ~£59m).
+- Added a Lucide `scale` glyph for the panel heading.
+
 ## 2026-12-24 — v0.1.6 — Align the evidence-panel rows
 
 - "Why Cleveland is above the national rate": the metric column is now a fixed-width left column, so every figure is left-justified and every sentence begins at the same point (was a flex row where the text started wherever each metric ended).
