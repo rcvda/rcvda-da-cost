@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       RCVDA Domestic Abuse Cost
  * Description:       Static dashboard estimating the annual economic and social cost of domestic abuse in Cleveland, via the [rcvda_da_cost] shortcode. A single point-in-time modelled estimate (not a living time series), server-rendered from a bundled, versioned data payload, with a viewer switch between two ONS recorded-crime measures. Headline range plus KPI tiles, cost-component breakdown, evidence panel, method strip, caveats and a sources registry. Figures are reissued as new estimate versions when the inputs refresh; the payload is the citable artefact (see .zenodo.json).
- * Version:           0.1.0
+ * Version:           0.1.1
  * Author:            RCVDA
  * License:           MIT
  * Text Domain:       rcvda-da-cost
@@ -13,7 +13,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'RCVDA_DA_COST_VER', '0.1.0' );
+define( 'RCVDA_DA_COST_VER', '0.1.1' );
 define( 'RCVDA_DA_COST_URL', plugin_dir_url( __FILE__ ) );
 define( 'RCVDA_DA_COST_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -145,15 +145,11 @@ function rcvda_da_cost_shortcode( $atts ) {
 	<div class="rcvda-da-cost" id="rcvda-da-cost-<?php echo esc_attr( $id ); ?>">
 	  <div class="dc-wrap">
 
+	    <?php if ( ! empty( $v['status'] ) ) : ?>
 	    <div class="dc-top">
-	      <div class="dc-mark">
-	        <span class="dc-logo">R</span>
-	        <span class="dc-org"><b>RCVDA</b><span class="dc-sub">Community-Led Research</span></span>
-	      </div>
-	      <?php if ( ! empty( $v['status'] ) ) : ?>
-	        <span class="dc-flag"><?php echo $h( $v['status'] ); ?> &middot; <?php echo $h( date_i18n( 'd/m/Y', strtotime( $v['date'] ) ) ); ?></span>
-	      <?php endif; ?>
+	      <span class="dc-flag"><?php echo $h( $v['status'] ); ?> &middot; <?php echo $h( date_i18n( 'd/m/Y', strtotime( $v['date'] ) ) ); ?></span>
 	    </div>
+	    <?php endif; ?>
 
 	    <?php if ( $title ) : ?><h2 class="dc-h1"><?php echo $h( $title ); ?></h2><?php endif; ?>
 	    <p class="dc-lede">An estimate of the annual economic and social cost of domestic abuse across the Cleveland area, in <?php echo $h( $v['price_basis'] ); ?> prices.</p>
@@ -255,10 +251,6 @@ function rcvda_da_cost_shortcode( $atts ) {
 	      <ul class="dc-src">
 	        <?php foreach ( $v['sources'] as $sk ) : ?><li><?php echo rcvda_da_cost_source( $sk, $registry ); ?></li><?php endforeach; ?>
 	      </ul>
-	      <div class="dc-legal">
-	        Redcar &amp; Cleveland Voluntary Development Agency &middot; Community-Led Research Programme<br>
-	        HDRC South Tees &middot; research@rcvda.org.uk
-	      </div>
 	    </footer>
 
 	  </div>

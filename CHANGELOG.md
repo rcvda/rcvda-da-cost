@@ -2,6 +2,12 @@
 
 All notable changes to this plugin, most recent first. Format: `## YYYY-MM-DD — vX.Y.Z — description`.
 
+## 2026-12-24 — v0.1.1 — Strip standalone chrome for the embedded site
+
+- Removed the in-dashboard RCVDA logo lockup, the "Draft for review" status flag and the footer legal/contact line — all three duplicated the host site's own header and footer when the dashboard is embedded in a page (they were carried over from the standalone HTML prototype).
+- Widened the dashboard to the estate's 1290px rail-free width (was 1040px), to fill the full-width page template the dashboards use.
+- The masthead heading is still controlled by the `title` attribute (`title="none"` where the page title already carries it).
+
 ## 2026-12-23 — v0.1.0 — First release: Cleveland domestic abuse cost dashboard
 
 - New static dashboard plugin rendering a single point-in-time estimate of the annual economic and social cost of domestic abuse in Cleveland, via the `[rcvda_da_cost]` shortcode.
