@@ -2,6 +2,10 @@
 
 All notable changes to this plugin, most recent first. Format: `## YYYY-MM-DD — vX.Y.Z — description`.
 
+## 2026-12-24 — v0.1.3 — Stack the two mid panels full width
+
+- "Where the cost falls" and "Why Cleveland is above the national rate" now each occupy a full-width row of their own (were a side-by-side two-column pair).
+
 ## 2026-12-24 — v0.1.2 — Standfirst full width; reword area definition
 
 - Removed the `70ch` cap on the standfirst line so it runs the full width of the dashboard.

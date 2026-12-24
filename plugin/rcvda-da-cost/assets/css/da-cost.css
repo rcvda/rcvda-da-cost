@@ -52,7 +52,7 @@ html[data-theme="dark"] .rcvda-da-cost .dc-headline{border:1px solid var(--wp--p
 /* grids */
 .rcvda-da-cost .dc-grid{display:grid;gap:14px;margin-top:14px;}
 .rcvda-da-cost .dc-tiles{grid-template-columns:repeat(4,1fr);}
-.rcvda-da-cost .dc-two{grid-template-columns:1.35fr 1fr;align-items:start;}
+.rcvda-da-cost .dc-two{grid-template-columns:1fr;}
 @media(max-width:820px){.rcvda-da-cost .dc-tiles{grid-template-columns:repeat(2,1fr);}.rcvda-da-cost .dc-two{grid-template-columns:1fr;}}
 @media(max-width:460px){.rcvda-da-cost .dc-tiles{grid-template-columns:1fr 1fr;}}
 
