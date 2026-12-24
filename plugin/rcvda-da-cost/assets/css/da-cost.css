@@ -37,7 +37,7 @@ html[data-theme="dark"] .rcvda-da-cost{
 .rcvda-da-cost .dc-flag{font-size:12px;color:var(--wp--preset--color--muted,#51607A);border:1px dashed var(--wp--preset--color--divider,#D4DEEA);border-radius:8px;padding:.35em .7em;}
 
 .rcvda-da-cost .dc-h1{font-size:clamp(1.6rem,3.6vw,1.9rem);line-height:1.15;margin:16px 0 4px;font-weight:800;letter-spacing:-.2px;}
-.rcvda-da-cost .dc-lede{font-size:1.12rem;font-weight:400;color:var(--wp--preset--color--muted,#51607A);margin:0 0 4px;max-width:70ch;}
+.rcvda-da-cost .dc-lede{font-size:1.12rem;font-weight:400;color:var(--wp--preset--color--muted,#51607A);margin:0 0 4px;}
 .rcvda-da-cost .dc-geo{font-size:.82rem;color:var(--wp--preset--color--muted,#51607A);margin:6px 0 20px;}
 
 /* headline band — fixed brand dark blue in BOTH modes (a brand band, never bound

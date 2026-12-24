@@ -2,6 +2,11 @@
 
 All notable changes to this plugin, most recent first. Format: `## YYYY-MM-DD — vX.Y.Z — description`.
 
+## 2026-12-24 — v0.1.2 — Standfirst full width; reword area definition
+
+- Removed the `70ch` cap on the standfirst line so it runs the full width of the dashboard.
+- Reworded the Cleveland area definition to: "Cleveland consists of the four unitary authorities of Middlesbrough, Redcar & Cleveland, Stockton-on-Tees and Hartlepool and is served by Cleveland Police."
+
 ## 2026-12-24 — v0.1.1 — Strip standalone chrome for the embedded site
 
 - Removed the in-dashboard RCVDA logo lockup, the "Draft for review" status flag and the footer legal/contact line — all three duplicated the host site's own header and footer when the dashboard is embedded in a page (they were carried over from the standalone HTML prototype).

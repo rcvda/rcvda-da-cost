@@ -1,7 +1,7 @@
 {
   "schema": "rcvda-da-cost/estimate@1",
   "area": "Cleveland",
-  "area_definition": "Cleveland = Middlesbrough, Redcar & Cleveland, Stockton-on-Tees and Hartlepool (the four-authority Cleveland Police footprint). Not the same as South Tees.",
+  "area_definition": "Cleveland consists of the four unitary authorities of Middlesbrough, Redcar & Cleveland, Stockton-on-Tees and Hartlepool and is served by Cleveland Police.",
   "current_version": "1.0",
   "source_registry": {
     "HORR107": {
