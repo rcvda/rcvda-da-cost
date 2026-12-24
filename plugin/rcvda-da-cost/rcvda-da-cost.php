@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       RCVDA Domestic Abuse Cost
  * Description:       Static dashboard estimating the annual economic and social cost of domestic abuse in Cleveland, via the [rcvda_da_cost] shortcode. A single point-in-time modelled estimate (not a living time series), server-rendered from a bundled, versioned data payload, with a viewer switch between two ONS recorded-crime measures. Headline range plus KPI tiles, cost-component breakdown, evidence panel, method strip, caveats and a sources registry. Figures are reissued as new estimate versions when the inputs refresh; the payload is the citable artefact (see .zenodo.json).
- * Version:           0.1.8
+ * Version:           0.1.10
  * Author:            RCVDA
  * License:           MIT
  * Text Domain:       rcvda-da-cost
@@ -13,7 +13,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'RCVDA_DA_COST_VER', '0.1.8' );
+define( 'RCVDA_DA_COST_VER', '0.1.10' );
 define( 'RCVDA_DA_COST_URL', plugin_dir_url( __FILE__ ) );
 define( 'RCVDA_DA_COST_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -172,22 +172,6 @@ function rcvda_da_cost_shortcode( $atts ) {
 	      <?php endforeach; ?>
 	    </div>
 
-	    <?php if ( ! empty( $v['context'] ) ) : $cx = $v['context']; ?>
-	    <div class="dc-card dc-context">
-	      <p class="dc-ch"><?php echo rcvda_da_cost_icon( 'scale', 18 ); ?> <?php echo $h( $cx['title'] ); ?></p>
-	      <div class="dc-cx-grid">
-	        <?php foreach ( $cx['items'] as $it ) : ?>
-	        <div class="dc-cx-item">
-	          <div class="dc-cx-big tnum"><?php echo $h( $it['big'] ); ?></div>
-	          <div class="dc-cx-lead"><?php echo $h( $it['lead'] ); ?></div>
-	          <div class="dc-cx-detail"><?php echo $h( $it['detail'] ); ?></div>
-	        </div>
-	        <?php endforeach; ?>
-	      </div>
-	      <?php if ( ! empty( $cx['note'] ) ) : ?><p class="dc-note"><?php echo rcvda_da_cost_icon( 'info', 15 ); ?> <span><?php echo $h( $cx['note'] ); ?></span></p><?php endif; ?>
-	    </div>
-	    <?php endif; ?>
-
 	    <div class="dc-grid dc-two">
 	      <div class="dc-card">
 	        <p class="dc-ch"><?php echo rcvda_da_cost_icon( 'pound', 18 ); ?> Where the cost falls</p>
@@ -205,6 +189,22 @@ function rcvda_da_cost_shortcode( $atts ) {
 	        </div>
 	        <p class="dc-note"><?php echo $h( $v['components_note'] ); ?> <span class="dc-of">(of the <?php echo $h( $v['components_of'] ); ?>.)</span></p>
 	      </div>
+
+	      <?php if ( ! empty( $v['context'] ) ) : $cx = $v['context']; ?>
+	      <div class="dc-card dc-context">
+	        <p class="dc-ch"><?php echo rcvda_da_cost_icon( 'scale', 18 ); ?> <?php echo $h( $cx['title'] ); ?></p>
+	        <div class="dc-cx-grid">
+	          <?php foreach ( $cx['items'] as $it ) : ?>
+	          <div class="dc-cx-item">
+	            <div class="dc-cx-big tnum"><?php echo $h( $it['big'] ); ?></div>
+	            <div class="dc-cx-lead"><?php echo $h( $it['lead'] ); ?></div>
+	            <div class="dc-cx-detail"><?php echo $h( $it['detail'] ); ?></div>
+	          </div>
+	          <?php endforeach; ?>
+	        </div>
+	        <?php if ( ! empty( $cx['note'] ) ) : ?><p class="dc-note"><?php echo rcvda_da_cost_icon( 'info', 15 ); ?> <span><?php echo $h( $cx['note'] ); ?></span></p><?php endif; ?>
+	      </div>
+	      <?php endif; ?>
 
 	      <?php $ev = $v['evidence']; $eds = $ev['editions']; $def = isset( $ev['default_edition'] ) ? $ev['default_edition'] : 'a'; ?>
 	      <div class="dc-card dc-ev">

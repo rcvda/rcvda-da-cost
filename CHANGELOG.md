@@ -2,6 +2,16 @@
 
 All notable changes to this plugin, most recent first. Format: `## YYYY-MM-DD — vX.Y.Z — description`.
 
+## 2026-12-24 — v0.1.10 — Fix the release workflow
+
+- The release workflow ran `./build/build.sh`, which needs the executable bit that git did not have set on the script (mode 100644), so every tagged release failed at the build step with permission denied. Now invoked as `bash build/build.sh`, which does not depend on the file mode. (Live deploys were unaffected — those install the built zip directly over SSH, bypassing GitHub Releases.)
+- `build/build.sh`: replaced the final `unzip -l … | head` (which could SIGPIPE under `set -o pipefail` and fail the step) with a pipe-safe zip-root assertion.
+
+## 2026-12-24 — v0.1.9 — Move context panel; consistent evidence figures
+
+- Moved the "Putting £1.3bn in context" panel to sit directly under "Where the cost falls" (was above it, under the KPI tiles).
+- Evidence panel: removed the chip/pill highlight that was applied to some figures but not others, so every figure in "Why Cleveland is above the national rate" now reads the same.
+
 ## 2026-12-24 — v0.1.8 — Light-mode contrast and tighter evidence rows
 
 - Method pills ("Estimated survivors" etc.): the label now uses the brand blue instead of muted grey, which was low-contrast on the tinted pill in light mode.

@@ -16,4 +16,8 @@ mkdir -p "$ROOT/dist"
 rm -f "$ROOT/dist/rcvda-da-cost.zip"
 ( cd "$ROOT/plugin" && zip -rq "$ROOT/dist/rcvda-da-cost.zip" rcvda-da-cost -x '*.DS_Store' )
 echo "Build complete: dist/rcvda-da-cost.zip"
-unzip -l "$ROOT/dist/rcvda-da-cost.zip" | head -4
+ROOTDIR="$(unzip -Z1 "$ROOT/dist/rcvda-da-cost.zip" | sed -n '1p')"
+case "$ROOTDIR" in
+  rcvda-da-cost/*) echo "Zip root OK: $ROOTDIR" ;;
+  *) echo "ERROR: zip root is '$ROOTDIR', expected rcvda-da-cost/"; exit 1 ;;
+esac
