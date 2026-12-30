@@ -2,6 +2,11 @@
 
 All notable changes to this plugin, most recent first. Format: `## YYYY-MM-DD — vX.Y.Z — description`.
 
+## 2026-12-30 — v0.1.11 — Estimate 1.1: October 2026 deflators
+
+- Prices now use HM Treasury's October 2026 GDP deflators (2016-17 to 2026-27, ×1.392; was ×1.387 on the June 2026 update). Cost per survivor £47,400 (was £47,200); annual cost £1.31bn (was £1.30bn), headline still £1.3bn; per resident £2,180 (was £2,170) and £1,360 at the national rate (was £1,350). No other input has changed.
+- Estimate 1.0 stays in the payload with its own June 2026 source, and can be shown with `version="1.0"`.
+
 ## 2026-12-24 — v0.1.10 — Fix the release workflow
 
 - The release workflow ran `./build/build.sh`, which needs the executable bit that git did not have set on the script (mode 100644), so every tagged release failed at the build step with permission denied. Now invoked as `bash build/build.sh`, which does not depend on the file mode. (Live deploys were unaffected — those install the built zip directly over SSH, bypassing GitHub Releases.)

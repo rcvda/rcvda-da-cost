@@ -9,13 +9,13 @@ Unlike the living dashboards in the estate (`rcvda-vcse-sector`, `rcvda-neet`, `
 ```
 [rcvda_da_cost]
 [rcvda_da_cost title="none"]      // suppress the masthead H1 (page already carries it)
-[rcvda_da_cost version="1.0"]     // pin a specific estimate version
+[rcvda_da_cost version="1.1"]     // pin a specific estimate version
 ```
 
 ## The estimate
 
 - Headline range **£0.8bn–£1.3bn a year** (2026-27 prices).
-- Built from the Home Office per-victim unit cost (HORR107, £34,015 in 2016/17), uprated to 2026-27 prices on the HM Treasury GDP deflator (×1.387), applied to Cleveland's population share of national domestic-abuse victims aged 16–59 (CSEW), then burden-adjusted by Cleveland's local recorded DA-crime rate.
+- Built from the Home Office per-victim unit cost (HORR107, £34,015 in 2016/17), uprated to 2026-27 prices on the HM Treasury GDP deflator (October 2026 update, ×1.392), applied to Cleveland's population share of national domestic-abuse victims aged 16–59 (CSEW), then burden-adjusted by Cleveland's local recorded DA-crime rate.
 - The evidence panel carries a **viewer switch** between two ONS measures: DA-related crimes *per 1,000 people* (Data Tool, year ending March 2025) and DA as a *share of all recorded crime* (prevalence appendix, year ending March 2026). Every rate carries its numerator and denominator, per the platform display rules.
 
 ## Versioning & preservation
