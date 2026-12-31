@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       RCVDA Domestic Abuse Cost
  * Description:       Static dashboard estimating the annual economic and social cost of domestic abuse in Cleveland, via the [rcvda_da_cost] shortcode. A single point-in-time modelled estimate (not a living time series), server-rendered from a bundled, versioned data payload, with a viewer switch between two ONS recorded-crime measures. Headline range plus KPI tiles, cost-component breakdown, evidence panel, method strip, caveats and a sources registry. Figures are reissued as new estimate versions when the inputs refresh; the payload is the citable artefact (see .zenodo.json).
- * Version:           0.1.11
+ * Version:           0.1.12
  * Author:            RCVDA
  * License:           MIT
  * Text Domain:       rcvda-da-cost
@@ -13,7 +13,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'RCVDA_DA_COST_VER', '0.1.11' );
+define( 'RCVDA_DA_COST_VER', '0.1.12' );
 define( 'RCVDA_DA_COST_URL', plugin_dir_url( __FILE__ ) );
 define( 'RCVDA_DA_COST_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -134,6 +134,8 @@ function rcvda_da_cost_shortcode( $atts ) {
 	} elseif ( '' === $title ) {
 		$title = 'The cost of domestic abuse in ' . $area;
 	}
+	// Sections sit directly under the page's own title when the masthead is suppressed.
+	$sub = $title ? 'h3' : 'h2';
 
 	static $n = 0;
 	$n++;
@@ -244,7 +246,7 @@ function rcvda_da_cost_shortcode( $atts ) {
 	    <?php endif; ?>
 
 	    <div class="dc-caveats">
-	      <h3><?php echo rcvda_da_cost_icon( 'alert', 16 ); ?> How to read this figure</h3>
+	      <<?php echo $sub; ?> class="dc-cav-h"><?php echo rcvda_da_cost_icon( 'alert', 16 ); ?> How to read this figure</<?php echo $sub; ?>>
 	      <ul>
 	        <?php foreach ( $v['caveats'] as $c ) : ?>
 	        <li><b><?php echo $h( $c['b'] ); ?></b> <?php echo $h( $c['t'] ); ?></li>

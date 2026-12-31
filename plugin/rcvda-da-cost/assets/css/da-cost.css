@@ -120,8 +120,8 @@ html[data-theme="dark"] .rcvda-da-cost .dc-headline{border:1px solid var(--wp--p
 
 /* caveats */
 .rcvda-da-cost .dc-caveats{border-left:4px solid var(--dc-yellow);background:var(--wp--preset--color--surface,#eef3f9);border-radius:0 12px 12px 0;padding:14px 18px;margin-top:16px;}
-.rcvda-da-cost .dc-caveats h3{display:flex;align-items:center;gap:8px;font-size:.95rem;margin:0 0 8px;font-weight:800;}
-.rcvda-da-cost .dc-caveats h3 .dc-ic{color:var(--wp--preset--color--contrast,#0E1F40);}
+.rcvda-da-cost .dc-caveats .dc-cav-h{display:flex;align-items:center;gap:8px;font-size:.95rem;margin:0 0 8px;font-weight:800;}
+.rcvda-da-cost .dc-caveats .dc-cav-h .dc-ic{color:var(--wp--preset--color--contrast,#0E1F40);}
 .rcvda-da-cost .dc-caveats ul{margin:0;padding-left:18px;}
 .rcvda-da-cost .dc-caveats li{font-size:.83rem;margin:6px 0;color:var(--wp--preset--color--contrast,#0E1F40);line-height:1.5;}
 

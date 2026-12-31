@@ -2,6 +2,10 @@
 
 All notable changes to this plugin, most recent first. Format: `## YYYY-MM-DD — vX.Y.Z — description`.
 
+## 2026-12-31 — v0.1.12 — Correct heading level for "How to read this figure"
+
+- "How to read this figure" is now an H2 when the page supplies the title (`title="none"`), so the heading order no longer jumps from H1 to H3. It stays an H3 under the dashboard's own title. The styling is keyed to a class instead of the tag, so it looks the same. No figures changed.
+
 ## 2026-12-30 — v0.1.11 — Estimate 1.1: October 2026 deflators
 
 - Prices now use HM Treasury's October 2026 GDP deflators (2016-17 to 2026-27, ×1.392; was ×1.387 on the June 2026 update). Cost per survivor £47,400 (was £47,200); annual cost £1.31bn (was £1.30bn), headline still £1.3bn; per resident £2,180 (was £2,170) and £1,360 at the national rate (was £1,350). No other input has changed.
